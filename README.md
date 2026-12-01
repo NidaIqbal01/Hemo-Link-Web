@@ -1,169 +1,278 @@
 # 🩸 Blood Donor Management System
 
-A full-stack web application designed to connect blood donors with people in need of blood. The system allows users to register as donors, search for available donors, post emergency blood requests, and manage donation activities through a centralized dashboard.
+A full-stack web application designed to connect blood donors with people who need blood. The system allows users to register as **Donors or Receivers**, search for blood donors according to blood group and city, manage donor availability, and post blood requests for patients in need.
+
+The platform aims to make blood donation easier, faster, and more accessible through a centralized web-based system.
+
+---
 
 ## 1. Project Overview
 
-The Blood Donor Management System provides a centralized platform to simplify blood donation and emergency request management.
+The Blood Donor Management System provides a platform where individuals can participate in the blood donation process according to their roles.
 
-**Key Objectives:**
-- Connect blood donors with people in need.
-- Search donors by blood group and city.
-- Manage donor profiles and availability.
-- Create and track emergency blood requests.
-- Monitor donation activities through a dashboard.
+Users can register as:
 
-## 2. Technology Stack
+- **Donor:** Individuals willing to donate blood can create and manage their donor profiles, update their availability, and respond to blood requests.
+- **Receiver:** Individuals looking for blood can search for available donors and post blood requests by providing patient and hospital details.
 
-| Layer | Technology | Version | Purpose |
-| :--- | :--- | :--- | :--- |
-| Frontend Framework | React | v18.3.1 | Component-based UI rendering |
-| Routing & Data | React Router | v7.1.1 | Client-side navigation, loaders, and form actions |
-| Build Tool | Vite (`@vitejs/plugin-react`) | v5.3.1 (`v4.3.1`) | Frontend development server and bundler |
-| Styling & Icons | Tailwind CSS & Lucide React | v3.4.3 & v1.16.0 | Responsive utility styling and UI icons |
-| Backend Runtime | Node.js | v22.x / v24.x LTS | JavaScript server runtime |
-| Web Framework | Express.js | v5.x | REST API routing and middleware |
-| Database | MongoDB Atlas | v8.0 | Cloud NoSQL document database |
-| ODM | Mongoose | v8.x | Schema modeling, validation, and queries |
+The system connects donors and receivers based on blood group and location, helping simplify the process of finding blood donors.
 
-## 3. System Architecture
+## 2. Key Features
 
-The application follows a **decoupled client-server architecture**, separating the frontend, backend, and database.
+### 🔐 User Authentication
+- User registration and login.
+- Role-based access for Donors and Receivers.
+- Secure authentication using JSON Web Tokens (JWT).
+- Protected API routes.
 
-- **Frontend:** React handles the user interface and user interactions.
-- **Backend:** Node.js and Express manage business logic, API requests, and authentication.
-- **Database:** MongoDB stores user accounts, donor profiles, and blood requests.
+### 🩸 Donor Management
+- Register as a blood donor.
+- Create and manage donor profiles.
+- Update personal information and city.
+- Select blood group.
+- Update availability status (Available / Unavailable).
+- Delete donor profile.
 
+### 🔎 Find Blood Donors
+- Search donors by blood group.
+- Filter donors by city.
+- View donor information.
+- Check donor availability.
+- Contact donors regarding blood donation.
 
-## 4. User Roles
+### 🚨 Blood Request Management
+- Create blood requests for patients.
+- Provide patient and hospital information.
+- Select required blood group and city.
+- Specify urgency level:
+  - Standard
+  - Urgent
+  - Critical
+- View active blood requests.
+- Contact or respond to blood requests.
 
-The system supports two user roles:
+### 📊 Dashboard
+- Centralized dashboard for system activities.
+- Overview of available donors.
+- Summary of active blood requests.
+- Quick access to important features.
 
-- **Donor:** Manage profile information, update location, change availability, and delete profile.
-- **Blood Request:** Represents blood requests managed under the Blood Requests section.
+### 📱 Responsive User Interface
+- Clean and user-friendly interface.
+- Teal-based theme (#149B88).
+- Light background (#F8FAFC).
+- Responsive web layouts.
+- Fixed bottom navigation for easy access to main sections.
 
-## 5. Core Features
+## 3. User Roles
 
+| Feature | Donor | Receiver |
+|---|:---:|:---:|
+| Register / Login | ✅ | ✅ |
+| Manage Donor Profile | ✅ | ❌ |
+| Update Availability | ✅ | ❌ |
+| Search Donors | — | ✅ |
+| Filter by Blood Group | — | ✅ |
+| Filter by City | — | ✅ |
+| Create Blood Requests | — | ✅ |
+| View Blood Requests | — | ✅ |
+| Contact Other Users | ✅ | ✅ |
 
-- Donor registration and profile management (CRUD).
-- Donor search using blood group and city filters.
-- Donor availability management.
-- Emergency blood request creation and tracking.
-- Request status management (Active, Fulfilled, Cancelled).
-- Dashboard displaying available donors and active requests.
+*Note: Access to features depends on the user's registered role and implemented permissions.*
 
+## 4. Technology Stack
 
-## 6. UI/UX Design
+The project uses a decoupled full-stack web architecture, separating the frontend from the backend through RESTful APIs.
 
-The application follows a clean, minimal, and responsive web design.
-
-| Element | Specification |
-|---|---|
-| Primary Color | `#149B88` |
-| Background | `#F8FAFC` |
-| Card Background | White |
-| Framework | Tailwind CSS 4 |
-| Layout | Responsive Web |
-| Navigation | Fixed Bottom Navigation |
-| Buttons | Medium-sized with hover states |
-
-**Navigation Options:** Dashboard, Find Donors, Register Donor, and Blood Requests.
-
-## 7. Database Design
-
-MongoDB contains three primary collections:
-
-- **Users:** Name, email, password, and role.
-- **Donors:** User ID, full name, phone, city, blood group, and availability.
-- **Blood Requests:** Requester ID, patient details, hospital, city, blood group, contact, urgency, and request status.
-
-## 8. API Overview
-
-The backend provides RESTful endpoints for frontend communication.
-
-| Method | Endpoint | Purpose |
+| Layer | Technology | Purpose |
 |---|---|---|
-| POST | `/api/auth/register` | Register user |
-| POST | `/api/auth/login` | User login |
-| GET | `/api/donors` | Retrieve donors |
-| POST | `/api/donors` | Register donor |
-| PUT | `/api/donors/:id` | Update donor |
-| DELETE | `/api/donors/:id` | Delete donor |
-| GET | `/api/requests` | Retrieve requests |
-| POST | `/api/requests` | Create request |
-| PUT | `/api/requests/:id` | Update request |
-| DELETE | `/api/requests/:id` | Delete request |
-| GET | `/api/dashboard/stats` | Dashboard statistics |
+| Frontend | React.js | User interface development |
+| Build Tool | Vite | Frontend development and bundling |
+| Styling | Tailwind CSS | Responsive UI styling |
+| Backend | Node.js | Server-side runtime |
+| Framework | Express.js | REST API development |
+| Database | MongoDB | Data storage |
+| ODM | Mongoose | MongoDB schema and database operations |
+| Authentication | JWT | Secure user authentication |
 
-## 9. Non-Functional Requirements
+## 5. Application Architecture
 
-- **Performance:** Donor searches and request feeds should respond within 1.5 seconds under specified conditions.
-- **Security:** Password hashing, secure JWT management, input validation, and protected API routes.
-- **Usability:** Simple navigation and responsive layouts.
-- **Maintainability:** Modular components, reusable code, and organized backend structure.
+The application follows a client-server architecture.
 
-## 10. Installation and Setup
+**Frontend:** React.js provides the user interface and handles user interactions.
 
-**Prerequisites:** Node.js, npm, MongoDB, and Git.
+**Backend:** Node.js and Express.js handle business logic, authentication, and API requests.
 
-**Clone Repository:**
+**Database:** MongoDB stores user profiles, donor information, and blood requests.
+
+**Communication:** The frontend communicates with the backend through RESTful APIs.
+
+### Application Flow
+
+```text
+        User
+          |
+          v
+    React Frontend
+          |
+          v
+    RESTful API
+          |
+          v
+    Express.js Server
+          |
+          v
+    MongoDB Database
+```
+
+## 6. Main Application Sections
+
+| Section | Description |
+|---|---|
+| Dashboard | Displays an overview of donors and blood requests. |
+| Find Donors | Helps receivers search for donors by blood group and city. |
+| Register Donor | Allows donors to create and manage their profiles. |
+| Blood Requests | Allows receivers to create and view blood requests. |
+
+## 7. Project Structure
+
+The project is organized into separate frontend and backend directories.
+
+```text
+Blood-Donor-Management-System/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── assets/
+│   │   └── ...
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── config/
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+*The directory structure above represents a suggested organization. Adjust it to match your actual project folders.*
+
+## 8. Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- Node.js
+- npm
+- MongoDB (local installation or MongoDB Atlas account)
+- Git
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Navigate to the Project
+
+```bash
 cd Blood-Donor-Management-System
 ```
 
-**Backend Setup:**
+### Step 3: Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### Step 4: Install Backend Dependencies
+
+Open another terminal:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file:
+### Step 5: Configure Environment Variables
+
+Create a `.env` file inside the backend directory.
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Run the backend:
+Replace the placeholder values with your actual configuration.
+
+**Important:** Never upload your `.env` file or expose database credentials and JWT secrets on GitHub.
+
+### Step 6: Run the Backend
 
 ```bash
+cd backend
 npm run dev
 ```
 
-**Frontend Setup** (open another terminal):
+### Step 7: Run the Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
 
-Open the Vite URL in your browser, usually:
+Open the local URL provided by Vite in your browser.
 
-`http://localhost:5173`
+## 9. Security
 
-## 11. Future Enhancements
+The application incorporates security measures such as:
 
-- User registration, login, and JWT authentication
-- SMS and email notifications.
-- Real-time donor matching.
-- Google Maps integration.
-- OTP-based phone verification.
-- Donation history and reports.
-- Advanced admin analytics.
+- JWT-based authentication.
+- Protected backend routes.
+- Role-based access control.
+- Secure environment variable configuration.
+- Server-side validation of user input.
 
-## 12. Conclusion
+## 10. Future Enhancements
 
-The Blood Donor Management System provides an efficient digital platform for donor discovery and emergency blood request management. Using React, Node.js, Express, and MongoDB, it aims to make blood donation coordination easier, faster, and more accessible.
+Potential improvements for future versions include:
+
+- Email and SMS notifications for emergency blood requests.
+- Location-based donor discovery.
+- Real-time notifications for new requests.
+- Donation history and tracking.
+- Admin panel for managing users and requests.
+- Integration with hospitals and blood banks.
+
+## 11. Project Objectives
+
+- Make blood donor discovery easier and more accessible.
+- Connect blood donors with people requiring blood.
+- Reduce the time needed to find suitable donors.
+- Encourage voluntary blood donation.
+- Provide a centralized platform for managing blood requests.
+
+## 12. Disclaimer
+
+This application is developed as an academic software project. It is intended to facilitate communication between blood donors and receivers. It does not replace medical advice, professional blood-bank services, blood compatibility testing, or hospital procedures.
 
 ---
 
-**Project Type:** Full-Stack Web Application  
-**Frontend:** React.js, , Tailwind CSS  
-**Backend:** Node.js, Express.js  
-**Database:** MongoDB, Mongoose  
-**Architecture:** Client-Server Architecture
+**Developed as a Full-Stack Web Development Project.**
+
+🩸 *Donate Blood. Save Lives.*
