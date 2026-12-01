@@ -248,16 +248,6 @@ The application incorporates security measures such as:
 - Secure environment variable configuration.
 - Server-side validation of user input.
 
-## 10. Future Enhancements
-
-Potential improvements for future versions include:
-
-- Email and SMS notifications for emergency blood requests.
-- Location-based donor discovery.
-- Real-time notifications for new requests.
-- Donation history and tracking.
-- Admin panel for managing users and requests.
-- Integration with hospitals and blood banks.
 
 ## 11. Project Objectives
 
